@@ -412,6 +412,26 @@ RC Db::init_dblwr_buffer()
   return RC::SUCCESS;
 }
 
+RC Db::drop_table(const char *table_name)
+{
+  if (nullptr == table_name) {
+    return RC::INVALID_ARGUMENT;
+  }
+
+  auto it = opened_tables_.find(table_name);
+  if (it == opened_tables_.end()) {
+    return RC::SCHEMA_TABLE_NOT_EXIST;
+  }
+
+  Table *table = it->second;
+  // 从哈希表中移除
+  opened_tables_.erase(it);
+  // 释放表对象（包括索引、数据等资源）
+  delete table;
+
+  return RC::SUCCESS;
+}
+
 LogHandler        &Db::log_handler() { return *log_handler_; }
 BufferPoolManager &Db::buffer_pool_manager() { return *buffer_pool_manager_; }
 TrxKit            &Db::trx_kit() { return *trx_kit_; }

@@ -78,6 +78,12 @@ public:
    * @brief 根据表ID查找表
    */
   Table *find_table(int32_t table_id) const;
+  
+  /**
+   * @brief 删除指定的表
+   * @param table_name 表名
+   */
+  RC drop_table(const char *table_name);
 
   /// @brief 当前数据库的名称
   const char *name() const;
